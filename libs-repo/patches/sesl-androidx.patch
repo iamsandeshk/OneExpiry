@@ -1,0 +1,168 @@
+diff --git a/appcompat/appcompat/src/main/java/androidx/appcompat/app/AlertController.java b/appcompat/appcompat/src/main/java/androidx/appcompat/app/AlertController.java
+index 87d06ac..364b3f4 100644
+--- a/appcompat/appcompat/src/main/java/androidx/appcompat/app/AlertController.java
++++ b/appcompat/appcompat/src/main/java/androidx/appcompat/app/AlertController.java
+@@ -529,8 +529,7 @@ class AlertController {
+         final View defaultButtonPanel = parentPanel.findViewById(R.id.buttonPanel);
+ 
+         //sesl
+-        parentPanel.addOnLayoutChangeListener((v, _, _, _, _, _, _, _, _)
+-                -> v.post(() -> {
++        parentPanel.addOnLayoutChangeListener((v, unused1, unused2, unused3, unused4, unused5, unused6, unused7, unused8) -> v.post(() -> {
+                     if (mContext.getResources().getConfiguration().orientation != mLastOrientation) {
+                         setupPaddings();
+                         parentPanel.requestLayout();
+diff --git a/buildSrc/src/main/kotlin/sesl.android.common.gradle.kts b/buildSrc/src/main/kotlin/sesl.android.common.gradle.kts
+index a8ace01..a98573d 100644
+--- a/buildSrc/src/main/kotlin/sesl.android.common.gradle.kts
++++ b/buildSrc/src/main/kotlin/sesl.android.common.gradle.kts
+@@ -24,20 +24,8 @@ allprojects {
+         mavenLocal()
+         google()
+         mavenCentral()
+-        maven {
+-            url = uri("https://maven.pkg.github.com/tribalfs/sesl-androidx")
+-            credentials {
+-                username = githubUsername
+-                password = githubAccessToken
+-            }
+-        }
+-        maven {
+-            url = uri("https://maven.pkg.github.com/tribalfs/sesl-material-components-android")
+-            credentials {
+-                username = githubUsername
+-                password = githubAccessToken
+-            }
+-        }
++        
++        
+         maven { url = uri("https://jitpack.io") }
+         maven { url = uri("https://plugins.gradle.org/m2/") }
+     }
+diff --git a/buildSrc/src/main/kotlin/sesl.android.library.gradle.kts b/buildSrc/src/main/kotlin/sesl.android.library.gradle.kts
+index 7edcb99..db9699e 100644
+--- a/buildSrc/src/main/kotlin/sesl.android.library.gradle.kts
++++ b/buildSrc/src/main/kotlin/sesl.android.library.gradle.kts
+@@ -26,8 +26,8 @@ android {
+     defaultConfig.minSdk = artifactInfo[3] as Int
+ 
+     compileOptions {
+-        sourceCompatibility = JavaVersion.VERSION_24
+-        targetCompatibility = JavaVersion.VERSION_24
++        sourceCompatibility = JavaVersion.VERSION_21
++        targetCompatibility = JavaVersion.VERSION_21
+     }
+ 
+     project.version = versionName
+@@ -46,8 +46,6 @@ android {
+ 
+     publishing {
+         singleVariant("release") {
+-            withSourcesJar()
+-            withJavadocJar()
+         }
+     }
+ }
+@@ -150,13 +148,6 @@ publishing {
+     }
+ 
+     repositories {
+-        maven {
+-            name = "GitHubPackages"
+-            url = uri("https://maven.pkg.github.com/tribalfs/sesl-androidx")
+-            credentials {
+-                username = githubUsername
+-                password = githubAccessToken
+-            }
+-        }
++        maven { name = "Local"; url = uri(System.getenv("OUT_REPO")) }
+     }
+ }
+diff --git a/buildSrc/src/main/kotlin/sesl.android.root.gradle.kts b/buildSrc/src/main/kotlin/sesl.android.root.gradle.kts
+index 9ede983..c520145 100644
+--- a/buildSrc/src/main/kotlin/sesl.android.root.gradle.kts
++++ b/buildSrc/src/main/kotlin/sesl.android.root.gradle.kts
+@@ -28,13 +28,8 @@ allprojects {
+     repositories {
+         google()
+         mavenCentral()
+-        maven {
+-            url = uri("https://maven.pkg.github.com/tribalfs/sesl-androidx")
+-            // Credentials should probably stay in root build.gradle.kts or be passed in
+-        }
+-        maven {
+-            url = uri("https://maven.pkg.github.com/tribalfs/sesl-material-components-android")
+-        }
++        
++        
+         maven { url = uri("https://jitpack.io") }
+         maven { url = uri("https://plugins.gradle.org/m2/") }
+         mavenLocal()
+diff --git a/core/core/src/main/java/androidx/core/widget/NestedScrollView.java b/core/core/src/main/java/androidx/core/widget/NestedScrollView.java
+index 44416f8..747f2d9 100644
+--- a/core/core/src/main/java/androidx/core/widget/NestedScrollView.java
++++ b/core/core/src/main/java/androidx/core/widget/NestedScrollView.java
+@@ -332,7 +332,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
+             mGoToTopController.setSupportGoToTop(isSupport);
+         }
+     };
+-    OnLayoutChangeListener mOnLayoutChangeListener = (_, _, _, _, _, _, _, _, _) -> post(mCheckGoToTopAndAutoScrollCondition);
++    OnLayoutChangeListener mOnLayoutChangeListener = (unused9, unused10, unused11, unused12, unused13, unused14, unused15, unused16, unused17) -> post(mCheckGoToTopAndAutoScrollCondition);
+     public final Interpolator SINE_IN_OUT_70 = new PathInterpolator(0.33f, 0.0f, 0.3f, 1.0f);
+     static final Interpolator LINEAR_INTERPOLATOR = new LinearInterpolator();
+     private boolean mIsBottomHoverScrollWithAppBarEnabled = false;
+diff --git a/gradle.properties b/gradle.properties
+index 7b6b6a9..0f75eaf 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -1,21 +1,21 @@
+ # Enable dependency substitution to use local project modules instead of published artifacts
+-useLocalModules=false
++useLocalModules=true
+ 
+ # Gradle Daemon and JVM Options
+ # TODO(https://github.com/spdx/spdx-gradle-plugin/issues/16) remove `-DSPDXParser.OnlyUseLocalLicenses=true`
+-org.gradle.jvmargs=-Xmx8g -XX:+HeapDumpOnOutOfMemoryError -XX:+UseParallelGC -Dkotlin.daemon.jvm.options=-XX:MaxMetaspaceSize=1g -Dlint.nullness.ignore-deprecated=true -Dorg.gradle.configuration-cache.internal.report-link-as-warning=true -DSPDXParser.OnlyUseLocalLicenses=true
++org.gradle.jvmargs=-Xmx6g -XX:+HeapDumpOnOutOfMemoryError -XX:+UseParallelGC -Dkotlin.daemon.jvm.options=-XX:MaxMetaspaceSize=1g -Dlint.nullness.ignore-deprecated=true -Dorg.gradle.configuration-cache.internal.report-link-as-warning=true -DSPDXParser.OnlyUseLocalLicenses=true
+ org.gradle.daemon=true
+-org.gradle.configureondemand=true
++org.gradle.configureondemand=false
+ org.gradle.parallel=true
+ org.gradle.caching=true
+ org.gradle.welcome=never
+ # Reenabled in gradlew, but disabled in Studio until these errors become shown (b/268380971) or computed more quickly (https://github.com/gradle/gradle/issues/23272)
+ org.gradle.dependency.verification=off
+ org.gradle.dependency.verification.console=verbose
+-org.gradle.configuration-cache=true
++org.gradle.configuration-cache=false
+ org.gradle.configuration-cache.problems=fail
+ org.gradle.java.installations.auto-download=false
+-org.gradle.java.installations.fromEnv=ANDROIDX_JDK21
++
+ org.gradle.tooling.parallel=true
+ 
+ # Android & AGP Configuration
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+index 7c8b767..aa7ef04 100644
+--- a/gradle/libs.versions.toml
++++ b/gradle/libs.versions.toml
+@@ -89,15 +89,15 @@ kotlin-parcelize-compiler = { module = "org.jetbrains.kotlin:kotlin-parcelize-co
+ kotlin-parcelize-runtime = { module = "org.jetbrains.kotlin:kotlin-parcelize-runtime" }
+ kotlinStdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib" }
+ 
+-sesl-androidx-appcompat = { module = "sesl.androidx.appcompat:appcompat", version = "1.8.0+1.0.38-sesl9+rev7" }
++sesl-androidx-appcompat = { module = "sesl.androidx.appcompat:appcompat", version = "1.8.0+1.0.38-sesl9+rev8" }
+ sesl-androidx-coordinatorlayout = { module = "sesl.androidx.coordinatorlayout:coordinatorlayout", version = "1.3.0+1.0.6-sesl9+rev0" }
+ sesl-androidx-core = { module = "sesl.androidx.core:core", version = "1.19.0+1.0.29-sesl9+rev6" }
+ sesl-androidx-customview = { module = "sesl.androidx.customview:customview", version = "1.2.0-rc01+1.0.1-sesl9+rev0" }
+ sesl-androidx-drawerlayout = { module = "sesl.androidx.drawerlayout:drawerlayout", version = "1.2.0+1.0.5-sesl9+rev1" }
+-sesl-androidx-fragment = { module = "sesl.androidx.fragment:fragment", version = "1.9.0+1.0.6-sesl9+rev1" }
+-sesl-androidx-recyclerview = { module = "sesl.androidx.recyclerview:recyclerview", version = "1.4.0+1.0.25-sesl9+rev5" }
++sesl-androidx-fragment = { module = "sesl.androidx.fragment:fragment", version = "1.9.0+1.0.6-sesl9+rev2" }
++sesl-androidx-recyclerview = { module = "sesl.androidx.recyclerview:recyclerview", version = "1.4.0+1.0.25-sesl9+rev7" }
+ sesl-androidx-viewpager = { module = "sesl.androidx.viewpager:viewpager", version = "1.1.0-beta01+1.0.1-sesl9+rev0" }
+-sesl-androidx-viewpager2 = { module = "sesl.androidx.viewpager2:viewpager2", version = "1.1.0+1.0.0-sesl8+rev0" }
++sesl-androidx-viewpager2 = { module = "sesl.androidx.viewpager2:viewpager2", version = "1.1.0+1.0.5-sesl9+rev1" }
+ sesl-material = { module = "sesl.com.google.android.material:material", version = "1.14.0+1.0.47-sesl9+rev10" }
+ 
+ shimmer = { module = "com.facebook.shimmer:shimmer", version.ref = "shimmer" }

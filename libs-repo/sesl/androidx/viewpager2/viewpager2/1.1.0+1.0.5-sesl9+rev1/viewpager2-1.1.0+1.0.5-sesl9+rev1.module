@@ -1,0 +1,146 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.viewpager2",
+    "module": "viewpager2",
+    "version": "1.1.0+1.0.5-sesl9+rev1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.9.0+1.0.6-sesl9+rev2"
+          }
+        },
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0+1.0.25-sesl9+rev7"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "viewpager2-1.1.0+1.0.5-sesl9+rev1.aar",
+          "url": "viewpager2-1.1.0+1.0.5-sesl9+rev1.aar",
+          "size": 74225,
+          "sha512": "b2cba8cbc785af7d286d22273d561f711d6a5626e71be5d99ecc88e256bba503f80f12c12a0ceb4c5856b3048b810e8ecf0a3d148bca95b85a1a9b88e6fb9733",
+          "sha256": "bf4323658b05e3064acc0623e2e2588e763f78c0578f7e73e3c7a7eaf45af8e7",
+          "sha1": "9c6af958e15763ebb2545353e670f053c6295467",
+          "md5": "1e3cf0dbc5e0be556d7368409c68abe8"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.19.0+1.0.29-sesl9+rev6"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.9.0+1.0.6-sesl9+rev2"
+          }
+        },
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0+1.0.25-sesl9+rev7"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "viewpager2-1.1.0+1.0.5-sesl9+rev1.aar",
+          "url": "viewpager2-1.1.0+1.0.5-sesl9+rev1.aar",
+          "size": 74225,
+          "sha512": "b2cba8cbc785af7d286d22273d561f711d6a5626e71be5d99ecc88e256bba503f80f12c12a0ceb4c5856b3048b810e8ecf0a3d148bca95b85a1a9b88e6fb9733",
+          "sha256": "bf4323658b05e3064acc0623e2e2588e763f78c0578f7e73e3c7a7eaf45af8e7",
+          "sha1": "9c6af958e15763ebb2545353e670f053c6295467",
+          "md5": "1e3cf0dbc5e0be556d7368409c68abe8"
+        }
+      ]
+    }
+  ]
+}

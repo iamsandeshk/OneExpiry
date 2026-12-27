@@ -1,0 +1,118 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.drawerlayout",
+    "module": "drawerlayout",
+    "version": "1.2.0+1.0.5-sesl9+rev1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.19.0+1.0.29-sesl9+rev6"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-rc01+1.0.1-sesl9+rev0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "drawerlayout-1.2.0+1.0.5-sesl9+rev1.aar",
+          "url": "drawerlayout-1.2.0+1.0.5-sesl9+rev1.aar",
+          "size": 35479,
+          "sha512": "2756ace08752e420ad45dbd559eba277cb3353ca7a2faa51bcbcdfd920d9f28fec45c87bc79348bed6f2b47915c3364d549de5ee5f85cbf6cbf5a011ed4cca7e",
+          "sha256": "d55a677bfa73f4d5e796481b56d0279f474bb45a2e918bca90af0921e1f4298c",
+          "sha1": "dc3f706c6b89f08dcfe43d6bbc8317c734a3a4d6",
+          "md5": "b5d2c2394b843e320c46918fad99e8be"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.19.0+1.0.29-sesl9+rev6"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-rc01+1.0.1-sesl9+rev0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "drawerlayout-1.2.0+1.0.5-sesl9+rev1.aar",
+          "url": "drawerlayout-1.2.0+1.0.5-sesl9+rev1.aar",
+          "size": 35479,
+          "sha512": "2756ace08752e420ad45dbd559eba277cb3353ca7a2faa51bcbcdfd920d9f28fec45c87bc79348bed6f2b47915c3364d549de5ee5f85cbf6cbf5a011ed4cca7e",
+          "sha256": "d55a677bfa73f4d5e796481b56d0279f474bb45a2e918bca90af0921e1f4298c",
+          "sha1": "dc3f706c6b89f08dcfe43d6bbc8317c734a3a4d6",
+          "md5": "b5d2c2394b843e320c46918fad99e8be"
+        }
+      ]
+    }
+  ]
+}

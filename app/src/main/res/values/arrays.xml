@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="habit_names">
+        <item>@string/habit_daily</item>
+        <item>@string/habit_weekly</item>
+        <item>@string/habit_rarely</item>
+    </string-array>
+    <string-array name="habit_values">
+        <item>DAILY</item>
+        <item>WEEKLY</item>
+        <item>RARELY</item>
+    </string-array>
+    <string-array name="theme_names">
+        <item>@string/theme_system</item>
+        <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+    </string-array>
+    <string-array name="date_order_names">
+        <item>@string/date_auto</item>
+        <item>@string/date_dmy</item>
+        <item>@string/date_mdy</item>
+    </string-array>
+    <string-array name="date_order_values">
+        <item>auto</item>
+        <item>dmy</item>
+        <item>mdy</item>
+    </string-array>
+</resources>

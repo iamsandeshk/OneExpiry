@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory android:title="@string/pref_reminders">
+        <SwitchPreferenceCompat android:defaultValue="false" android:key="lead_30" android:title="@string/pref_lead_30" />
+        <SwitchPreferenceCompat android:defaultValue="true" android:key="lead_7" android:title="@string/pref_lead_7" />
+        <SwitchPreferenceCompat android:defaultValue="true" android:key="lead_3" android:title="@string/pref_lead_3" />
+        <SwitchPreferenceCompat android:defaultValue="true" android:key="lead_1" android:title="@string/pref_lead_1" />
+        <SwitchPreferenceCompat android:defaultValue="false" android:key="lead_0" android:title="@string/pref_lead_0" />
+        <Preference android:key="reminder_minutes" android:persistent="false" android:title="@string/pref_time" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_alerts">
+        <ListPreference android:defaultValue="WEEKLY" android:entries="@array/habit_names" android:entryValues="@array/habit_values" android:key="check_habit" android:title="@string/pref_habit" app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat android:defaultValue="true" android:key="ring_enabled" android:title="@string/pref_ring" android:summary="@string/pref_ring_text" />
+        <Preference android:key="sound" android:persistent="false" android:title="@string/pref_sound" />
+        <Preference android:key="test" android:persistent="false" android:title="@string/pref_test" android:summary="@string/pref_test_text" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_permissions">
+        <Preference android:key="perm_notifications" android:persistent="false" android:title="@string/perm_notifications" />
+        <Preference android:key="perm_exact" android:persistent="false" android:title="@string/perm_exact" />
+        <Preference android:key="perm_fullscreen" android:persistent="false" android:title="@string/perm_fullscreen" />
+        <Preference android:key="perm_camera" android:persistent="false" android:title="@string/perm_camera" />
+        <Preference android:key="perm_battery" android:persistent="false" android:title="@string/perm_battery" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_general">
+        <ListPreference android:defaultValue="system" android:entries="@array/theme_names" android:entryValues="@array/theme_values" android:key="theme" android:title="@string/pref_theme" app:useSimpleSummaryProvider="true" />
+        <ListPreference android:defaultValue="auto" android:entries="@array/date_order_names" android:entryValues="@array/date_order_values" android:key="date_order" android:title="@string/pref_date_order" app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_backup">
+        <Preference android:key="export" android:persistent="false" android:title="@string/pref_export" android:summary="@string/pref_export_text" />
+        <Preference android:key="import" android:persistent="false" android:title="@string/pref_import" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_about">
+        <Preference android:key="version" android:persistent="false" android:title="@string/pref_version" />
+        <Preference android:key="licenses" android:persistent="false" android:title="@string/pref_licenses" />
+    </PreferenceCategory>
+</PreferenceScreen>

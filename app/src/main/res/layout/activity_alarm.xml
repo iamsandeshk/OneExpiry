@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/window_bg"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:format12Hour="h:mm"
+        android:format24Hour="H:mm"
+        android:textColor="@color/text_primary"
+        android:textSize="68sp" />
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <ImageView
+        android:id="@+id/bell"
+        android:layout_width="112dp"
+        android:layout_height="112dp"
+        android:background="@drawable/bg_tile_large"
+        android:importantForAccessibility="no"
+        android:padding="30dp"
+        android:src="@drawable/ic_bell_ring"
+        app:tint="@color/urgent" />
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/Text.Headline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:gravity="center" />
+
+    <TextView
+        android:id="@+id/subtitle"
+        style="@style/Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:textColor="@color/urgent"
+        android:textSize="20sp" />
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_weight="1.4" />
+
+    <Button
+        android:id="@+id/stop"
+        style="@style/Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="@string/stop" />
+
+    <Button
+        android:id="@+id/snooze"
+        style="@style/Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/snooze_hour" />
+</LinearLayout>
