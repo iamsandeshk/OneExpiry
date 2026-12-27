@@ -1,0 +1,111 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.viewpager",
+    "module": "viewpager",
+    "version": "1.1.0-beta01+1.0.1-sesl9+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-rc01+1.0.1-sesl9+rev0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "viewpager-1.1.0-beta01+1.0.1-sesl9+rev0.aar",
+          "url": "viewpager-1.1.0-beta01+1.0.1-sesl9+rev0.aar",
+          "size": 55546,
+          "sha512": "1430aa81e2d8e83c4113f140e1fbedbc6a1d2b895ab323d25830edf5e6855e52085f6ded931a3659ab744b6376976e73fc2e0faafcfae8f3d929f72a90d0fe83",
+          "sha256": "9568ab4edcde03f33dad6070030d5b35a120df1e6557b62840c58bdd666350a6",
+          "sha1": "f771299c8bebc6da139157175562e535f0ef2e5f",
+          "md5": "e05ccb15715e7537f60e2964df10008d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.19.0+1.0.29-sesl9+rev6"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-rc01+1.0.1-sesl9+rev0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "viewpager-1.1.0-beta01+1.0.1-sesl9+rev0.aar",
+          "url": "viewpager-1.1.0-beta01+1.0.1-sesl9+rev0.aar",
+          "size": 55546,
+          "sha512": "1430aa81e2d8e83c4113f140e1fbedbc6a1d2b895ab323d25830edf5e6855e52085f6ded931a3659ab744b6376976e73fc2e0faafcfae8f3d929f72a90d0fe83",
+          "sha256": "9568ab4edcde03f33dad6070030d5b35a120df1e6557b62840c58bdd666350a6",
+          "sha1": "f771299c8bebc6da139157175562e535f0ef2e5f",
+          "md5": "e05ccb15715e7537f60e2964df10008d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_bg">@color/sesl_round_and_bgcolor_dark</color>
+    <color name="card">@color/sesl_background_color_dark</color>
+    <color name="tile">#14FFFFFF</color>
+    <color name="divider">#1FFFFFFF</color>
+    <color name="text_primary">@color/sesl_text1_dark</color>
+    <color name="text_secondary">@color/sesl_text4_dark</color>
+    <color name="urgent">#FF6B62</color>
+    <color name="soon">#FC864C</color>
+    <color name="button_secondary">#1FFFFFFF</color>
+    <color name="nav_selected">#1FFFFFFF</color>
+    <color name="nav_selected_content">#7DA4FF</color>
+    <color name="selected_segment">#47474A</color>
+</resources>

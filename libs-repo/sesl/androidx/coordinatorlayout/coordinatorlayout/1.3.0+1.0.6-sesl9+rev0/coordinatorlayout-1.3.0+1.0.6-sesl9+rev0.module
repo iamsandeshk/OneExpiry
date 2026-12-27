@@ -1,0 +1,139 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.coordinatorlayout",
+    "module": "coordinatorlayout",
+    "version": "1.3.0+1.0.6-sesl9+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.19.0+1.0.29-sesl9+rev6"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-rc01+1.0.1-sesl9+rev0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coordinatorlayout-1.3.0+1.0.6-sesl9+rev0.aar",
+          "url": "coordinatorlayout-1.3.0+1.0.6-sesl9+rev0.aar",
+          "size": 47175,
+          "sha512": "d7733ef1a751307a7855f291d65bf0ab50e0280fb447687d1bc9f8d1fb12844b8ceb2344b710494ccf5f0e759529b173360cd0d8a9e52a98ea14dfa508d8cfed",
+          "sha256": "e8a3df08b1e4fa3f77960b28fc2a385662a74b637d79f1419cbc839a5c11dd8f",
+          "sha1": "71dad84053e32dd30e055b9d9314d451a7353380",
+          "md5": "62f678b2526472ce492b7cf27e238504"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.19.0+1.0.29-sesl9+rev6"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-rc01+1.0.1-sesl9+rev0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coordinatorlayout-1.3.0+1.0.6-sesl9+rev0.aar",
+          "url": "coordinatorlayout-1.3.0+1.0.6-sesl9+rev0.aar",
+          "size": 47175,
+          "sha512": "d7733ef1a751307a7855f291d65bf0ab50e0280fb447687d1bc9f8d1fb12844b8ceb2344b710494ccf5f0e759529b173360cd0d8a9e52a98ea14dfa508d8cfed",
+          "sha256": "e8a3df08b1e4fa3f77960b28fc2a385662a74b637d79f1419cbc839a5c11dd8f",
+          "sha1": "71dad84053e32dd30e055b9d9314d451a7353380",
+          "md5": "62f678b2526472ce492b7cf27e238504"
+        }
+      ]
+    }
+  ]
+}

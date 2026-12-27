@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneExpire</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_categories">Categories</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Time left -->
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="yesterday">Yesterday</string>
+    <plurals name="days"><item quantity="one">%d day</item><item quantity="other">%d days</item></plurals>
+    <plurals name="days_ago"><item quantity="one">%d day ago</item><item quantity="other">%d days ago</item></plurals>
+    <string name="expires_today">Expires today</string>
+    <string name="expires_tomorrow">Expires tomorrow</string>
+    <string name="expired_yesterday">Expired yesterday</string>
+    <plurals name="expires_in_days"><item quantity="one">Expires in %d day</item><item quantity="other">Expires in %d days</item></plurals>
+    <plurals name="expired_days_ago"><item quantity="one">Expired %d day ago</item><item quantity="other">Expired %d days ago</item></plurals>
+
+    <!-- Home -->
+    <string name="section_expired">Expired</string>
+    <string name="section_upcoming">Upcoming expirations</string>
+    <string name="home_nothing_soon">Nothing expires this week</string>
+    <plurals name="home_this_week"><item quantity="one">%d thing expires this week</item><item quantity="other">%d things expire this week</item></plurals>
+    <string name="empty_home_title">Nothing to track yet</string>
+    <string name="empty_home_text">Add milk, medicine, a warranty or your passport. You\'ll hear from us before it expires.</string>
+    <string name="empty_search_title">No matches</string>
+    <string name="empty_search_text">Try another name or category.</string>
+    <string name="add_first">Add first item</string>
+    <string name="add_item">Add item</string>
+    <string name="search">Search</string>
+
+    <!-- Categories -->
+    <plurals name="items"><item quantity="one">%d item</item><item quantity="other">%d items</item></plurals>
+    <string name="no_items">No items</string>
+    <string name="next_item">%1$s · next: %2$s</string>
+    <string name="add_category">Add category</string>
+    <string name="edit_category">Edit category</string>
+    <string name="delete_category">Delete category</string>
+    <string name="delete_category_text">Its items move to Other.</string>
+    <string name="category_name">Category name</string>
+    <string name="finished_items">Finished items</string>
+    <string name="finished_items_text">Used up, replaced or thrown away</string>
+    <string name="empty_category_title">Nothing here yet</string>
+    <string name="empty_category_text">Items you add to this category show up here.</string>
+    <string name="empty_finished_text">Items you mark as finished are kept here, so you can bring them back.</string>
+    <string name="finished_on">Finished %s</string>
+
+    <!-- Add / edit -->
+    <string name="edit_item">Edit item</string>
+    <string name="scan_card_title">Scan to fill in</string>
+    <string name="scan_card_text">Point the camera at the expiry date</string>
+    <string name="scan_card_done">Filled in from your scan. Check it below.</string>
+    <string name="section_item">Item</string>
+    <string name="section_dates">Dates</string>
+    <string name="section_usage">How often do you use it?</string>
+    <string name="section_alert">Alert</string>
+    <string name="section_photos">Receipts and photos</string>
+    <string name="section_notes">Notes</string>
+    <string name="section_details">Details</string>
+    <string name="name_hint">What is it?</string>
+    <string name="notes_hint">Batch number, policy number, where it is kept…</string>
+    <string name="category">Category</string>
+    <string name="expiry_date">Expiry date</string>
+    <string name="purchase_date">Purchase date</string>
+    <string name="set_date">Set date</string>
+    <string name="optional">Optional</string>
+    <string name="remove">Remove</string>
+    <string name="usage_daily">Daily</string>
+    <string name="usage_weekly">Weekly</string>
+    <string name="usage_rarely">Rarely</string>
+    <string name="usage_hint_daily">You\'d miss this right away, so it rings.</string>
+    <string name="usage_hint_weekly">You\'ll get a pop-up alert with sound.</string>
+    <string name="usage_hint_rarely">A normal notification is enough.</string>
+    <string name="usage_hint_habit">Louder than usual because you rarely open the app.</string>
+    <string name="alert_standard">Standard</string>
+    <string name="alert_priority">Priority</string>
+    <string name="alert_ring">Ring</string>
+    <string name="alert_hint_standard">Shows a normal notification.</string>
+    <string name="alert_hint_priority">Pops up on screen with sound and vibration.</string>
+    <string name="alert_hint_ring">Rings like an alarm in the last 3 days. Earlier reminders pop up.</string>
+    <string name="plus_week">+1 week</string>
+    <string name="plus_month">+1 month</string>
+    <string name="plus_6_months">+6 months</string>
+    <string name="plus_year">+1 year</string>
+    <string name="plus_2_years">+2 years</string>
+    <string name="add_photo">Add photo</string>
+    <string name="photo_n">Photo %d</string>
+    <string name="take_photo">Take photo</string>
+    <string name="choose_photo">Choose photo</string>
+    <string name="open_photo">Open</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_name">Enter a name</string>
+    <string name="error_date">Set the expiry date</string>
+    <string name="error_photo">Couldn\'t open that photo</string>
+    <string name="error_camera">Camera isn\'t available. Allow it in Settings or choose a photo.</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+
+    <!-- Detail -->
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="delete_item_title">Delete %s?</string>
+    <string name="delete_item_text">Its photos and reminders are deleted too.</string>
+    <string name="mark_finished">Finished</string>
+    <string name="restore">Restore</string>
+    <string name="renew">Renew</string>
+    <string name="renew_title">Renew for</string>
+    <string name="renew_month">1 month</string>
+    <string name="renew_6_months">6 months</string>
+    <string name="renew_year">1 year</string>
+    <string name="renew_pick">Pick a date</string>
+    <string name="renewed">Now expires %s</string>
+    <string name="moved_finished">Moved to Finished items</string>
+    <string name="undo">Undo</string>
+    <string name="used">Used</string>
+    <string name="next_reminder">Next reminder</string>
+    <string name="no_reminder">None left</string>
+
+    <!-- Scan -->
+    <string name="scan_looking">Looking for a date…</string>
+    <string name="scan_looking_text">Hold steady with the expiry date inside the frame.</string>
+    <string name="scan_struggling">Can\'t read a date yet</string>
+    <string name="scan_struggling_text">Move closer, turn on the light, or enter it manually.</string>
+    <string name="scan_not_in_photo">No date in that photo</string>
+    <string name="scan_not_in_photo_text">Try a closer, sharper photo or enter it manually.</string>
+    <string name="scan_no_camera">Camera is off</string>
+    <string name="scan_no_camera_text">Allow the camera to scan, choose a photo, or enter it manually.</string>
+    <string name="allow_camera">Allow camera</string>
+    <string name="scan_found">Expires %s</string>
+    <string name="scan_found_text">Check it matches the label.</string>
+    <string name="enter_manually">Enter manually</string>
+    <string name="use_date">Use this</string>
+    <string name="close">Close</string>
+    <string name="torch">Light</string>
+
+    <!-- Reminders -->
+    <string name="channel_standard">Reminders</string>
+    <string name="channel_standard_desc">Normal expiry reminders</string>
+    <string name="channel_priority">Priority alerts</string>
+    <string name="channel_priority_desc">Pop up on screen with sound and vibration</string>
+    <string name="channel_ring">Ringing alerts</string>
+    <string name="channel_ring_desc">Ring like an alarm for things you can\'t miss</string>
+    <string name="remind_tomorrow">Remind tomorrow</string>
+    <string name="finished_action">Finished</string>
+    <string name="stop">Stop</string>
+    <string name="snooze_hour">Remind in 1 hour</string>
+    <string name="and_more">%1$s and %2$d more</string>
+    <string name="test_name">Test alert</string>
+
+    <!-- Settings -->
+    <string name="pref_reminders">Reminders</string>
+    <string name="pref_lead_30">A month before</string>
+    <string name="pref_lead_7">A week before</string>
+    <string name="pref_lead_3">3 days before</string>
+    <string name="pref_lead_1">The day before</string>
+    <string name="pref_lead_0">On the day it expires</string>
+    <string name="pref_time">Reminder time</string>
+    <string name="pref_alerts">Alerts</string>
+    <string name="pref_habit">How often do you open OneExpire?</string>
+    <string name="habit_daily">Every day</string>
+    <string name="habit_weekly">A few times a week</string>
+    <string name="habit_rarely">Rarely</string>
+    <string name="habit_daily_text">Quiet reminders are enough</string>
+    <string name="habit_weekly_text">Reminders pop up with sound</string>
+    <string name="habit_rarely_text">Reminders ring so you can\'t miss them</string>
+    <string name="habit_note">Applies to items you add from now on.</string>
+    <string name="pref_ring">Ringing alerts</string>
+    <string name="pref_ring_text">Ring like an alarm when an item set to Ring is about to expire</string>
+    <string name="pref_sound">Alert sound and vibration</string>
+    <string name="pref_test">Test ringing alert</string>
+    <string name="pref_test_text">Rings now for up to a minute</string>
+    <string name="pref_permissions">Permissions</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_text">Needed for every reminder</string>
+    <string name="perm_exact">Alarms and reminders</string>
+    <string name="perm_exact_text">Reminders arrive right on time</string>
+    <string name="perm_fullscreen">Full-screen alerts</string>
+    <string name="perm_fullscreen_text">Ringing alerts show over the lock screen</string>
+    <string name="perm_camera">Camera</string>
+    <string name="perm_camera_text">Scan expiry dates and take receipt photos</string>
+    <string name="perm_battery">Unrestricted battery</string>
+    <string name="perm_battery_text">Stops the phone putting reminders to sleep</string>
+    <string name="allowed">Allowed</string>
+    <string name="tap_to_allow">Not allowed. Tap to allow.</string>
+    <string name="allow">Allow</string>
+    <string name="pref_general">General</string>
+    <string name="pref_theme">Theme</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="pref_date_order">Read scanned dates as</string>
+    <string name="date_auto">Same as phone region</string>
+    <string name="date_dmy">Day / month / year</string>
+    <string name="date_mdy">Month / day / year</string>
+    <string name="pref_backup">Backup</string>
+    <string name="pref_export">Save backup file</string>
+    <string name="pref_export_text">Items, categories and photos in one file</string>
+    <string name="pref_import">Restore from backup</string>
+    <string name="import_title">Replace everything?</string>
+    <string name="import_text">The items, categories and photos on this phone are replaced with the ones in the backup.</string>
+    <string name="import_action">Replace</string>
+    <string name="export_done">Backup saved</string>
+    <string name="export_failed">Couldn\'t save the backup</string>
+    <string name="import_failed">That file isn\'t a OneExpire backup</string>
+    <plurals name="import_done"><item quantity="one">%d item restored</item><item quantity="other">%d items restored</item></plurals>
+    <string name="pref_about">About</string>
+    <string name="pref_version">Version</string>
+    <string name="pref_licenses">Open source licences</string>
+
+    <!-- Onboarding -->
+    <string name="ob1_title">Never miss an expiry date</string>
+    <string name="ob1_text">Food, medicine, warranties, insurance and documents in one list, soonest first.</string>
+    <string name="ob2_title">Scan it, done</string>
+    <string name="ob2_text">Point the camera at a label and the date fills itself in. If the print is hard to read, type it instead.</string>
+    <string name="ob2_scan">Scan the date</string>
+    <string name="ob2_scan_text">From a label or a photo, even offline</string>
+    <string name="ob2_receipt">Keep the receipt</string>
+    <string name="ob2_receipt_text">Add photos of bills and warranty cards</string>
+    <string name="ob2_remind">Get reminded</string>
+    <string name="ob2_remind_text">A week, 3 days and 1 day before</string>
+    <string name="ob3_title">How often will you open OneExpire?</string>
+    <string name="ob3_text">This sets how loud your alerts are. You can change it per item.</string>
+    <string name="ob4_title">Let reminders reach you</string>
+    <string name="ob4_text">Notifications are the one that matters. The rest make alerts more reliable.</string>
+    <string name="next">Next</string>
+    <string name="start">Start tracking</string>
+    <string name="demo_milk">Milk</string>
+    <string name="demo_medicine">Medicines</string>
+    <string name="demo_bike">Bike insurance</string>
+    <string name="demo_passport">Passport</string>
+    <string name="cat_groceries">Groceries</string>
+    <string name="cat_health">Healthcare</string>
+    <string name="cat_vehicle">Vehicle</string>
+    <string name="cat_documents">Documents</string>
+</resources>
