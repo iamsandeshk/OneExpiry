@@ -3,6 +3,9 @@
 Tracks when things expire: food, medicine, warranties, insurance and documents.
 Kotlin and Views, with SESL 9 components for the One UI 9 look. Android 8.0 or later.
 
+Text uses the system font family `sec`, Samsung's own font on Galaxy phones. Other phones show their
+default font, because Samsung's fonts can't be redistributed.
+
 ## Build
 
 Open the folder in Android Studio, or run `./gradlew :app:assembleDebug`.

@@ -9,7 +9,6 @@
     <color name="urgent">#FF6B62</color>
     <color name="soon">#FC864C</color>
     <color name="button_secondary">#1FFFFFFF</color>
-    <color name="nav_selected">#1FFFFFFF</color>
-    <color name="nav_selected_content">#7DA4FF</color>
+    <color name="nav_selected">#33FFFFFF</color>
     <color name="selected_segment">#47474A</color>
 </resources>

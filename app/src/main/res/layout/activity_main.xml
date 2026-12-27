@@ -29,8 +29,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:itemBackground="@drawable/bg_nav_item"
-            app:itemIconTint="@color/nav_item"
-            app:itemTextColor="@color/nav_item"
+            app:itemTextAppearanceActive="@style/Text.Tab"
+            app:itemTextAppearanceInactive="@style/Text.Tab"
             app:menu="@menu/bottom_nav" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -40,7 +40,7 @@
             android:layout_marginStart="12dp"
             android:contentDescription="@string/add_item"
             app:backgroundTint="@color/brand"
-            app:fabCustomSize="58dp"
+            app:fabCustomSize="56dp"
             app:maxImageSize="26dp"
             app:srcCompat="@drawable/ic_plus"
             app:tint="@color/on_brand" />

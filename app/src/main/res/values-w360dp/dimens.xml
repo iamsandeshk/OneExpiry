@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Narrower screens keep 64dp, so the bar and the add button both fit. -->
+    <dimen name="sesl_navigation_bar_floating_icon_text_min_width_count_over_3">74dp</dimen>
+</resources>

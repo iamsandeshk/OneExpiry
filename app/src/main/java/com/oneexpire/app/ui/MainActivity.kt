@@ -1,7 +1,10 @@
 package com.oneexpire.app.ui
 
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
+import android.view.View
+import android.widget.TextView
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
@@ -11,6 +14,7 @@ import com.oneexpire.app.R
 import com.oneexpire.app.databinding.ActivityMainBinding
 import com.oneexpire.app.reminders.ReminderScheduler
 import kotlinx.coroutines.launch
+import com.google.android.material.R as MaterialR
 
 class MainActivity : BaseActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -65,6 +69,18 @@ class MainActivity : BaseActivity() {
         if (existing != null) transaction.show(existing) else transaction.add(R.id.container, create(tab), tag)
         transaction.commitNow()
         binding.add.isVisible = tab == R.id.tab_home
+        boldLabel(tab)
+    }
+
+    /** SESL shows the same label whether or not a tab is selected, so its weight is set here. */
+    private fun boldLabel(selected: Int) {
+        for (tab in listOf(R.id.tab_home, R.id.tab_categories, R.id.tab_settings)) {
+            val item = binding.nav.findViewById<View>(tab) ?: continue
+            item.findViewById<TextView>(MaterialR.id.navigation_bar_item_small_label_view)?.typeface =
+                Typeface.create("sec", if (tab == selected) Typeface.BOLD else Typeface.NORMAL)
+            // The second label sits on top of the first and is never hidden again.
+            item.findViewById<View>(MaterialR.id.navigation_bar_item_large_label_view)?.alpha = 0f
+        }
     }
 
     private fun create(tab: Int): Fragment = when (tab) {

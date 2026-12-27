@@ -5,6 +5,11 @@
     <!-- Room for the floating bottom bar, added to the navigation bar inset. -->
     <dimen name="bottom_bar_space">104dp</dimen>
 
+    <!-- SESL's floating bar, sized like the tabs in Samsung's own apps: an even 4dp around the pill. -->
+    <dimen name="sesl_navigation_bar_floating_icon_text_mode_inner_padding_horizontal">4dp</dimen>
+    <dimen name="sesl_bottom_navigation_floating_icon_text_selected_side_padding">0dp</dimen>
+    <dimen name="sesl_navigation_bar_floating_icon_text_min_width_count_over_3">64dp</dimen>
+
     <style name="Text" parent="android:Widget.TextView">
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">17sp</item>
@@ -29,6 +34,13 @@
     <style name="Text.Headline">
         <item name="android:textSize">26sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.Tab" parent="TextAppearance.Design.Widget.BottomNavigationView.Floating">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sec</item>
+        <item name="fontFamily">sec</item>
     </style>
 
     <style name="Card" parent="android:Widget">

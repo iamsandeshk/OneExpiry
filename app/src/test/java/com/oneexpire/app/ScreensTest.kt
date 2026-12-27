@@ -19,6 +19,7 @@ import com.oneexpire.app.ui.MainActivity
 import com.oneexpire.app.ui.OnboardingActivity
 import com.oneexpire.app.ui.ScanActivity
 import kotlinx.coroutines.runBlocking
+import com.google.android.material.R as MaterialR
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -71,6 +72,10 @@ class ScreensTest : AppTestBase() {
         shoot(main, "categories")
         nav.selectedItemId = R.id.tab_settings
         shoot(main, "settings")
+        val bold = listOf(R.id.tab_home, R.id.tab_categories, R.id.tab_settings).filter {
+            nav.findViewById<View>(it).findViewById<TextView>(MaterialR.id.navigation_bar_item_small_label_view).typeface.isBold
+        }
+        assertEquals(listOf(R.id.tab_settings), bold)
         val bike = runBlocking { repository.items.all().first { it.name.startsWith("Bike") } }
         shoot(open<DetailActivity>(DetailActivity.intent(app, bike.id)), "detail")
         shoot(open<EditItemActivity>(EditItemActivity.intent(app)), "add")

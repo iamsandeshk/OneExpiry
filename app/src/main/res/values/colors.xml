@@ -11,7 +11,6 @@
     <color name="soon">#B85300</color>
     <color name="button_secondary">#14000000</color>
     <color name="on_brand">#FFFFFF</color>
-    <color name="nav_selected">#0F000000</color>
-    <color name="nav_selected_content">#1F5AE8</color>
+    <color name="nav_selected">#24000000</color>
     <color name="selected_segment">#FFFFFF</color>
 </resources>
