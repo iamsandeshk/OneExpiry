@@ -3,10 +3,16 @@ package com.oneexpire.app
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.Canvas
+import android.graphics.Color
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
+import androidx.core.widget.NestedScrollView
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.AppBarLayout
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.oneexpire.app.data.AlertStyle
@@ -21,6 +27,7 @@ import com.oneexpire.app.ui.ScanActivity
 import kotlinx.coroutines.runBlocking
 import com.google.android.material.R as MaterialR
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Robolectric
@@ -29,22 +36,25 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.time.LocalDate
+import kotlin.math.abs
 
 /** Opens every screen for real and saves a picture of each to build/screens. */
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ScreensTest : AppTestBase() {
     private var suffix = "light"
 
-    private fun shoot(activity: Activity, name: String) {
+    /** Renders on the (emulated) GPU, because edge fades and shadows are not drawn on a plain canvas. */
+    private fun shoot(activity: Activity, name: String): Bitmap {
         settle()
-        shootView(activity.window.decorView, name)
-    }
-
-    private fun shootView(view: View, name: String) {
+        val view = activity.window.decorView
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-        view.draw(Canvas(bitmap))
+        var result = -1
+        PixelCopy.request(activity.window, bitmap, { result = it }, Handler(Looper.getMainLooper()))
+        settle(200)
+        assertEquals(PixelCopy.SUCCESS, result)
         val dir = File("build/screens").apply { mkdirs() }
         File(dir, "$name-$suffix.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return bitmap
     }
 
     private inline fun <reified A : Activity> open(intent: Intent = Intent(app, A::class.java)): A =
@@ -68,6 +78,20 @@ class ScreensTest : AppTestBase() {
         shoot(main, "home")
         val nav = main.findViewById<BottomNavigationView>(R.id.nav)
         listOf(R.id.tab_home, R.id.tab_categories, R.id.tab_settings).forEach { assertTrue(nav.findViewById<View>(it).isShown) }
+        val extra = (1..6).map { item("Item $it", 30L + it, AppDatabase.CAT_OTHER) }
+        runBlocking { extra.forEach { repository.save(it) } }
+        settle()
+        val list = main.findViewById<RecyclerView>(R.id.list)
+        main.findViewById<AppBarLayout>(R.id.bar).setExpanded(false, false)
+        settle(100)
+        list.scrollBy(0, 90)
+        val shot = shoot(main, "home-scrolled")
+        val at = IntArray(2).also(list::getLocationInWindow)
+        // A card is cut by the header here: it must melt into the page, not end in a hard line.
+        val page = main.getColor(R.color.window_bg)
+        val edge = shot.getPixel(shot.width / 2, at[1] + 1)
+        assertTrue("no fade at the top", abs(Color.blue(edge) - Color.blue(page)) <= 3)
+        runBlocking { repository.items.all().filter { it.name.startsWith("Item ") }.forEach { repository.delete(it) } }
         nav.selectedItemId = R.id.tab_categories
         shoot(main, "categories")
         nav.selectedItemId = R.id.tab_settings
@@ -79,7 +103,10 @@ class ScreensTest : AppTestBase() {
         val bike = runBlocking { repository.items.all().first { it.name.startsWith("Bike") } }
         shoot(open<DetailActivity>(DetailActivity.intent(app, bike.id)), "detail")
         shoot(open<EditItemActivity>(EditItemActivity.intent(app)), "add")
-        shoot(open<EditItemActivity>(EditItemActivity.intent(app, bike.id)), "edit")
+        val edit = open<EditItemActivity>(EditItemActivity.intent(app, bike.id))
+        shoot(edit, "edit")
+        edit.findViewById<NestedScrollView>(R.id.scroll).scrollTo(0, 500)
+        shoot(edit, "edit-scrolled")
         shoot(open<ItemListActivity>(ItemListActivity.category(app, AppDatabase.CAT_GROCERIES)), "category")
         shoot(open<ItemListActivity>(ItemListActivity.finished(app)), "finished")
         shoot(open<ScanActivity>(), "scan")
@@ -109,13 +136,30 @@ class ScreensTest : AppTestBase() {
         assertEquals(MainActivity::class.java.name, shadowOf(onboarding).nextStartedActivity.component!!.className)
     }
 
+    @Test fun homeSaysWhenNotificationsAreOff() {
+        prefs.onboardingDone = true
+        shadowOf(app).denyPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
+        sample()
+        val main = open<MainActivity>()
+        val found = ArrayList<View>()
+        main.window.decorView.findViewsWithText(found, app.getString(R.string.tip_notifications), View.FIND_VIEWS_WITH_TEXT)
+        assertEquals(1, found.size)
+        shoot(main, "home-tip")
+    }
+
     @Test fun addingAnItemByHand() {
         val edit = open<EditItemActivity>(EditItemActivity.intent(app))
         edit.findViewById<View>(R.id.save).performClick()
         settle()
         assertTrue(runBlocking { repository.items.all() }.isEmpty())
+        val more = edit.findViewById<View>(R.id.more_section)
+        assertFalse(more.isShown)
+        edit.findViewById<View>(R.id.more).performClick()
+        assertTrue(more.isShown)
         edit.findViewById<EditText>(R.id.name).setText("Paracetamol tablets")
         assertEquals("Healthcare", edit.findViewById<TextView>(R.id.category_value).text)
+        edit.findViewById<View>(R.id.save).performClick()
+        assertEquals(app.getString(R.string.error_date), edit.findViewById<TextView>(R.id.expiry_value).text)
         edit.findViewById<android.view.ViewGroup>(R.id.quick).getChildAt(1).performClick()
         edit.findViewById<android.view.ViewGroup>(R.id.usage).getChildAt(0).performClick()
         edit.findViewById<View>(R.id.save).performClick()

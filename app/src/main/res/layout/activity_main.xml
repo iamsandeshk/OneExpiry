@@ -43,6 +43,7 @@
             app:fabCustomSize="56dp"
             app:maxImageSize="26dp"
             app:srcCompat="@drawable/ic_plus"
+            android:stateListAnimator="@animator/sesl_recoil_button_selector"
             app:tint="@color/on_brand" />
     </LinearLayout>
 </FrameLayout>

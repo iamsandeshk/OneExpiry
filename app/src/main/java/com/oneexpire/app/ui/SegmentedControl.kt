@@ -1,5 +1,6 @@
 package com.oneexpire.app.ui
 
+import android.animation.AnimatorInflater
 import android.content.Context
 import android.util.AttributeSet
 import android.view.Gravity
@@ -40,6 +41,7 @@ class SegmentedControl @JvmOverloads constructor(context: Context, attrs: Attrib
                 minHeight = dp(40)
                 setTextColor(ContextCompat.getColor(context, R.color.text_primary))
                 setBackgroundResource(R.drawable.bg_segment)
+                stateListAnimator = AnimatorInflater.loadStateListAnimator(context, androidx.appcompat.R.animator.sesl_recoil_button_selector)
                 setOnClickListener {
                     if (selected != index) {
                         selected = index

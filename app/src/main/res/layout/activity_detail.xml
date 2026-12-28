@@ -189,7 +189,7 @@
                     style="@style/Text.Secondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/section_alert"
+                    android:text="@string/alert_label"
                     android:textSize="16sp" />
 
                 <TextView
@@ -300,14 +300,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@color/window_bg"
+        android:background="@drawable/bg_bottom_fade"
         android:orientation="horizontal"
         android:paddingHorizontal="20dp"
-        android:paddingVertical="12dp">
+        android:paddingTop="28dp"
+        android:paddingBottom="12dp">
 
         <Button
             android:id="@+id/finish"
-            style="@style/Button.Secondary"
+            style="@style/Button.Floating"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"

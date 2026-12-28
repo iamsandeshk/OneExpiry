@@ -11,4 +11,8 @@
     <color name="button_secondary">#1FFFFFFF</color>
     <color name="nav_selected">#33FFFFFF</color>
     <color name="selected_segment">#47474A</color>
+    <color name="pressed">#1FFFFFFF</color>
+    <color name="button_floating">#2B2B2E</color>
+    <color name="window_bg_half">#D9000000</color>
+    <color name="window_bg_clear">#00000000</color>
 </resources>

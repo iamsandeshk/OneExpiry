@@ -1,5 +1,6 @@
 package com.oneexpire.app.ui
 
+import android.animation.LayoutTransition
 import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
@@ -35,6 +36,14 @@ class MainActivity : BaseActivity() {
             binding.bottom.updatePadding(left = side + it.left, right = side + it.right, bottom = basePadding / 2 + it.bottom)
         }
         binding.nav.setOnItemSelectedListener { show(it.itemId); true }
+        binding.nav.setOnItemReselectedListener {
+            supportFragmentManager.fragments.filter { it.isVisible }.forEach { (it as? Tab)?.scrollToTop() }
+        }
+        // The bar glides to the centre as the add button leaves.
+        binding.bottom.layoutTransition = LayoutTransition().apply {
+            setDuration(200)
+            listOf(LayoutTransition.APPEARING, LayoutTransition.CHANGE_DISAPPEARING).forEach { setStartDelay(it, 0) }
+        }
         binding.add.setOnClickListener { startActivity(EditItemActivity.intent(this)) }
         show(savedInstanceState?.getInt(STATE_TAB) ?: R.id.tab_home)
 
@@ -63,6 +72,7 @@ class MainActivity : BaseActivity() {
     private fun show(tab: Int) {
         val manager = supportFragmentManager
         val transaction = manager.beginTransaction().setReorderingAllowed(true)
+        if (manager.fragments.isNotEmpty()) transaction.setCustomAnimations(R.anim.tab_enter, R.anim.tab_exit)
         val tag = if (tab == R.id.tab_categories) "categories" else if (tab == R.id.tab_settings) "settings" else "home"
         manager.fragments.forEach { if (it.tag != tag) transaction.hide(it) }
         val existing = manager.findFragmentByTag(tag)

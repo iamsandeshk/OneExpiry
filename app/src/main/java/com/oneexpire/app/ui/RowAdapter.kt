@@ -144,6 +144,16 @@ fun RecyclerView.setUpRows(adapter: RowAdapter) {
     this.adapter = adapter
     itemAnimator = null
     addItemDecoration(RowDivider(adapter, this))
+    setUpScrolling()
+}
+
+/** One UI scrolling: content fades out at the edges, and a button jumps back to the top. */
+fun RecyclerView.setUpScrolling(underTabs: Boolean = false) {
+    seslSetFadingEdgeEnabled(true, underTabs)
+    // Lists start below the header, where SESL skips the top fade unless told otherwise.
+    seslSetAllowTopFadingEdgeWithoutEdgeToEdge(true)
+    seslSetGoToTopEnabled(true)
+    if (underTabs) seslSetGoToTopBottomPadding(resources.getDimensionPixelSize(R.dimen.bottom_bar_space))
 }
 
 fun itemRow(view: View, item: Item, category: Category?, onClick: (Item) -> Unit): Row.Entry {

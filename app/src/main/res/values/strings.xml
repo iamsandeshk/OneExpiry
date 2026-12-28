@@ -19,6 +19,9 @@
 
     <!-- Home -->
     <string name="section_expired">Expired</string>
+    <string name="section_week">Expiring this week</string>
+    <string name="tip_notifications">Turn on notifications</string>
+    <string name="tip_notifications_text">Reminders can\'t reach you yet</string>
     <string name="section_upcoming">Upcoming expirations</string>
     <string name="home_nothing_soon">Nothing expires this week</string>
     <plurals name="home_this_week"><item quantity="one">%d thing expires this week</item><item quantity="other">%d things expire this week</item></plurals>
@@ -51,14 +54,16 @@
     <string name="scan_card_title">Scan to fill in</string>
     <string name="scan_card_text">Point the camera at the expiry date</string>
     <string name="scan_card_done">Filled in from your scan. Check it below.</string>
-    <string name="section_item">Item</string>
-    <string name="section_dates">Dates</string>
+    <string name="more_options">More options</string>
+    <string name="more_options_text">Alert type, receipts, notes, purchase date</string>
+    <string name="section_item">What are you tracking?</string>
+    <string name="section_dates">When does it expire?</string>
     <string name="section_usage">How often do you use it?</string>
-    <string name="section_alert">Alert</string>
+    <string name="section_alert">How should we alert you?</string>
     <string name="section_photos">Receipts and photos</string>
     <string name="section_notes">Notes</string>
     <string name="section_details">Details</string>
-    <string name="name_hint">What is it?</string>
+    <string name="name_hint">Name, like milk or passport</string>
     <string name="notes_hint">Batch number, policy number, where it is kept…</string>
     <string name="category">Category</string>
     <string name="expiry_date">Expiry date</string>
@@ -104,7 +109,7 @@
     <string name="delete">Delete</string>
     <string name="delete_item_title">Delete %s?</string>
     <string name="delete_item_text">Its photos and reminders are deleted too.</string>
-    <string name="mark_finished">Finished</string>
+    <string name="mark_finished">Mark as finished</string>
     <string name="restore">Restore</string>
     <string name="renew">Renew</string>
     <string name="renew_title">Renew for</string>
@@ -115,6 +120,7 @@
     <string name="renewed">Now expires %s</string>
     <string name="moved_finished">Moved to Finished items</string>
     <string name="undo">Undo</string>
+    <string name="alert_label">Alert</string>
     <string name="used">Used</string>
     <string name="next_reminder">Next reminder</string>
     <string name="no_reminder">None left</string>

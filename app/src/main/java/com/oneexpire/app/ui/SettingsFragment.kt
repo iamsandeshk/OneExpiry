@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.picker.app.SeslTimePickerDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import com.google.android.material.appbar.AppBarLayout
 import com.oneexpire.app.App
 import com.oneexpire.app.BuildConfig
 import com.oneexpire.app.R
@@ -33,7 +34,12 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Calendar
 
-class SettingsTabFragment : Fragment() {
+class SettingsTabFragment : Fragment(), Tab {
+    override fun scrollToTop() {
+        childFragmentManager.fragments.filterIsInstance<SettingsFragment>().forEach { it.listView.smoothScrollToPosition(0) }
+        view?.findViewById<AppBarLayout>(R.id.bar)?.setExpanded(true, true)
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View {
         val binding = FragmentSettingsBinding.inflate(inflater, container, false)
         binding.bar.collapsing.title = getString(R.string.tab_settings)
@@ -101,7 +107,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         super.onViewCreated(view, savedInstanceState)
         listView.clipToPadding = false
         val space = resources.getDimensionPixelSize(R.dimen.bottom_bar_space)
-        listView.onInsets { listView.updatePadding(bottom = it.bottom + space) }
+        listView.setUpScrolling(underTabs = true)
+        // Not on the list itself: its edge fade listens for insets there.
+        view.onInsets { listView.updatePadding(bottom = it.bottom + space) }
     }
 
     override fun onResume() {

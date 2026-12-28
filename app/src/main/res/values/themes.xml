@@ -5,6 +5,7 @@
         <item name="android:fontFamily">sec</item>
         <item name="fontFamily">sec</item>
         <item name="android:windowBackground">@color/window_bg</item>
+        <item name="android:windowAnimationStyle">@style/PageTransition</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>

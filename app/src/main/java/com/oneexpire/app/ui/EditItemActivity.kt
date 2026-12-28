@@ -15,7 +15,6 @@ import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
-import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.picker.app.SeslDatePickerDialog
@@ -72,10 +71,7 @@ class EditItemActivity : BaseActivity() {
         setContentView(binding.root)
         val id = intent.getLongExtra(EXTRA_ID, 0L)
         setUpBar(binding.bar, getString(if (id == 0L) R.string.add_item else R.string.edit_item))
-        binding.root.onInsets(ime = true) {
-            binding.root.updatePadding(left = it.left, top = it.top, right = it.right, bottom = it.bottom)
-            binding.scroll.updatePadding(bottom = binding.scroll.dp(96))
-        }
+        binding.scroll.floatOver(binding.root, binding.bottom)
         pendingPhoto = savedInstanceState?.getString(STATE_PENDING)
         lifecycleScope.launch {
             categories = repository.categories.all()
@@ -95,9 +91,16 @@ class EditItemActivity : BaseActivity() {
                 alertTouched = savedInstanceState.getBoolean(STATE_ALERT)
                 categoryTouched = savedInstanceState.getBoolean(STATE_CATEGORY)
             }
+            // Everything beyond name, date and use has a sensible default, so new items start short.
+            showMore(original.id != 0L || savedInstanceState?.getBoolean(STATE_MORE) == true)
             setUpFields()
             render()
         }
+    }
+
+    private fun showMore(open: Boolean) {
+        binding.more.isVisible = !open
+        binding.moreSection.isVisible = open
     }
 
     private fun setUpFields() = with(binding) {
@@ -111,6 +114,10 @@ class EditItemActivity : BaseActivity() {
         notes.setText(draft.notes)
         notes.doAfterTextChanged { draft = draft.copy(notes = it.toString()) }
         categoryRow.setOnClickListener { chooseCategory() }
+        more.setOnClickListener {
+            showMore(true)
+            scroll.post { scroll.smoothScrollTo(0, moreSection.top) }
+        }
 
         expiryRow.setOnClickListener {
             pickDate(if (hasDate) draft.expiry else LocalDate.now().plusWeeks(1)) { setExpiry(it) }
@@ -123,6 +130,7 @@ class EditItemActivity : BaseActivity() {
         ).forEach { (label, period) ->
             val chip = LayoutInflater.from(this@EditItemActivity).inflate(R.layout.view_chip, quick, false) as TextView
             chip.setText(label)
+            chip.tag = period
             // A warranty runs from the day it was bought, so count from there when it is known.
             chip.setOnClickListener { setExpiry((draft.purchase ?: LocalDate.now()).plus(period)) }
             quick.addView(chip)
@@ -156,6 +164,11 @@ class EditItemActivity : BaseActivity() {
         categoryValue.text = category?.name
         categoryIcon.setImageResource(Icons.forCategory(category))
         expiryValue.text = if (hasDate) ExpiryText.date(draft.expiry) else getString(R.string.set_date)
+        expiryValue.setTextColor(purchaseValue.textColors)
+        for (i in 0 until quick.childCount) {
+            val chip = quick.getChildAt(i)
+            chip.isSelected = hasDate && draft.expiry == (draft.purchase ?: LocalDate.now()).plus(chip.tag as Period)
+        }
         purchaseValue.text = draft.purchase?.let(ExpiryText::date) ?: getString(R.string.optional)
         usage.selected = draft.usage.ordinal
         alert.selected = draft.alertStyle.ordinal
@@ -287,10 +300,14 @@ class EditItemActivity : BaseActivity() {
         if (name.isEmpty()) {
             binding.name.error = getString(R.string.error_name)
             binding.name.requestFocus()
+            binding.scroll.smoothScrollTo(0, 0)
             return
         }
         if (!hasDate) {
-            toast(R.string.error_date)
+            binding.expiryValue.setText(R.string.error_date)
+            binding.expiryValue.setTextColor(getColor(R.color.urgent))
+            binding.expiryValue.announceForAccessibility(getString(R.string.error_date))
+            binding.scroll.smoothScrollTo(0, 0)
             return
         }
         binding.save.isEnabled = false
@@ -318,6 +335,7 @@ class EditItemActivity : BaseActivity() {
         outState.putString(STATE_PENDING, pendingPhoto)
         if (::draft.isInitialized && !saved) {
             outState.putString(STATE_DRAFT, Backup.encode(listOf(draft), categories))
+            outState.putBoolean(STATE_MORE, binding.moreSection.isVisible)
             outState.putBoolean(STATE_HAS_DATE, hasDate)
             outState.putBoolean(STATE_ALERT, alertTouched)
             outState.putBoolean(STATE_CATEGORY, categoryTouched)
@@ -330,6 +348,7 @@ class EditItemActivity : BaseActivity() {
         private const val EXTRA_ID = "id"
         private const val EXTRA_CATEGORY = "category"
         private const val STATE_DRAFT = "draft"
+        private const val STATE_MORE = "more"
         private const val STATE_HAS_DATE = "has_date"
         private const val STATE_ALERT = "alert_touched"
         private const val STATE_CATEGORY = "category_touched"

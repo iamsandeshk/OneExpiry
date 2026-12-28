@@ -8,7 +8,6 @@ import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
-import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -39,10 +38,7 @@ class DetailActivity : BaseActivity() {
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setUpBar(binding.bar, "")
-        binding.root.onInsets {
-            binding.root.updatePadding(left = it.left, top = it.top, right = it.right, bottom = it.bottom)
-            binding.scroll.updatePadding(top = binding.scroll.dp(8), bottom = binding.scroll.dp(96))
-        }
+        binding.scroll.floatOver(binding.root, binding.bottom)
         val id = intent.getLongExtra(EXTRA_ID, 0L)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
