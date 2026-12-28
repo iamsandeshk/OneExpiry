@@ -37,7 +37,8 @@ class DetailActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        setUpBar(binding.bar, "")
+        setUpBar(binding.bar, binding.tools, "")
+        binding.tools.root.setNestedScrollView(binding.scroll)
         binding.scroll.floatOver(binding.root, binding.bottom)
         val id = intent.getLongExtra(EXTRA_ID, 0L)
         lifecycleScope.launch {

@@ -19,6 +19,7 @@ import androidx.picker.app.SeslTimePickerDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout
 import com.oneexpire.app.App
 import com.oneexpire.app.BuildConfig
 import com.oneexpire.app.R
@@ -43,7 +44,7 @@ class SettingsTabFragment : Fragment(), Tab {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View {
         val binding = FragmentSettingsBinding.inflate(inflater, container, false)
         binding.bar.collapsing.title = getString(R.string.tab_settings)
-        binding.bar.toolbar.title = getString(R.string.tab_settings)
+        binding.tools.toolbar.title = getString(R.string.tab_settings)
         binding.root.onInsets { binding.root.updatePadding(left = it.left, top = it.top, right = it.right) }
         return binding.root
     }
@@ -108,8 +109,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         listView.clipToPadding = false
         val space = resources.getDimensionPixelSize(R.dimen.bottom_bar_space)
         listView.setUpScrolling(underTabs = true)
+        requireParentFragment().view?.findViewById<FloatingToolbarLayout>(R.id.tools)?.setRecyclerView(listView)
         // Not on the list itself: its edge fade listens for insets there.
-        view.onInsets { listView.updatePadding(bottom = it.bottom + space) }
+        view.onInsets { listView.keepAbove(it.bottom + space) }
     }
 
     override fun onResume() {

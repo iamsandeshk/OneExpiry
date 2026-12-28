@@ -16,4 +16,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <include
+        android:id="@+id/tools"
+        layout="@layout/view_toolbar" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -27,9 +27,11 @@ class ItemListActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         val binding = ScreenListBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        setUpBar(binding.bar, if (categoryId == 0L) getString(R.string.finished_items) else "")
+        binding.tools.root.setRecyclerView(binding.list)
+        setUpBar(binding.bar, binding.tools, if (categoryId == 0L) getString(R.string.finished_items) else "")
         val rows = RowAdapter()
         binding.list.setUpRows(rows)
+        binding.list.setUpScrolling()
         binding.root.onInsets {
             binding.root.updatePadding(left = it.left, top = it.top, right = it.right)
             binding.list.updatePadding(top = binding.list.dp(8), bottom = it.bottom + binding.list.dp(24))
@@ -41,7 +43,7 @@ class ItemListActivity : BaseActivity() {
                     val byId = categories.associateBy { it.id }
                     if (categoryId != 0L && category != byId[categoryId]) {
                         category = byId[categoryId]
-                        setBarTitle(binding.bar, category?.name.orEmpty())
+                        setBarTitle(binding.bar, binding.tools, category?.name.orEmpty())
                         invalidateOptionsMenu()
                     }
                     items.filter { categoryId == 0L || it.categoryId == categoryId }

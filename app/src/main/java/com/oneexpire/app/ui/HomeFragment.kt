@@ -3,6 +3,7 @@ package com.oneexpire.app.ui
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
@@ -39,11 +40,12 @@ abstract class ListFragment : Fragment(), Tab {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = checkNotNull(binding)
         b.list.setUpRows(rows)
+        b.tools.root.setRecyclerView(b.list)
         b.list.setUpScrolling(underTabs = true)
         val space = resources.getDimensionPixelSize(R.dimen.bottom_bar_space)
         b.root.onInsets {
             b.root.updatePadding(left = it.left, top = it.top, right = it.right)
-            b.list.updatePadding(bottom = it.bottom + space)
+            b.list.keepAbove(it.bottom + space)
         }
         viewLifecycleOwner.lifecycleScope.launch {
             // Restarts on every return to the screen, which also refreshes "days left".
@@ -86,9 +88,22 @@ class HomeFragment : ListFragment() {
         super.onViewCreated(view, savedInstanceState)
         val bar = checkNotNull(binding).bar
         bar.collapsing.title = getString(R.string.app_name)
-        bar.toolbar.title = getString(R.string.app_name)
-        bar.toolbar.inflateMenu(R.menu.home)
-        val search = bar.toolbar.menu.findItem(R.id.action_search).actionView as SearchView
+        val toolbar = checkNotNull(binding).tools.toolbar
+        toolbar.title = getString(R.string.app_name)
+        toolbar.inflateMenu(R.menu.home)
+        val item = toolbar.menu.findItem(R.id.action_search)
+        item.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
+            // The search field needs the solid header behind it, so the header stays while searching.
+            override fun onMenuItemActionExpand(item: MenuItem) = true.also {
+                bar.appBar.seslSetAllowStateToHide(false, true)
+                bar.appBar.setExpanded(false, true)
+            }
+
+            override fun onMenuItemActionCollapse(item: MenuItem) = true.also {
+                bar.appBar.seslSetAllowStateToHide(true, false)
+            }
+        })
+        val search = item.actionView as SearchView
         search.queryHint = getString(R.string.search)
         search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(q: String) = false.also { search.clearFocus() }

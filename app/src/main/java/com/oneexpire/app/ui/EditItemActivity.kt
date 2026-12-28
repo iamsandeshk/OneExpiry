@@ -70,7 +70,8 @@ class EditItemActivity : BaseActivity() {
         binding = ActivityEditBinding.inflate(layoutInflater)
         setContentView(binding.root)
         val id = intent.getLongExtra(EXTRA_ID, 0L)
-        setUpBar(binding.bar, getString(if (id == 0L) R.string.add_item else R.string.edit_item))
+        setUpBar(binding.bar, binding.tools, getString(if (id == 0L) R.string.add_item else R.string.edit_item))
+        binding.tools.root.setNestedScrollView(binding.scroll)
         binding.scroll.floatOver(binding.root, binding.bottom)
         pendingPhoto = savedInstanceState?.getString(STATE_PENDING)
         lifecycleScope.launch {

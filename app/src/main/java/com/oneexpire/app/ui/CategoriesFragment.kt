@@ -25,7 +25,7 @@ class CategoriesFragment : ListFragment() {
         super.onViewCreated(view, savedInstanceState)
         val bar = checkNotNull(binding).bar
         bar.collapsing.title = getString(R.string.tab_categories)
-        bar.toolbar.title = getString(R.string.tab_categories)
+        checkNotNull(binding).tools.toolbar.title = getString(R.string.tab_categories)
     }
 
     override suspend fun observe(binding: ScreenListBinding) {

@@ -295,6 +295,10 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <include
+        android:id="@+id/tools"
+        layout="@layout/view_toolbar" />
+
     <LinearLayout
         android:id="@+id/bottom"
         android:layout_width="match_parent"

@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
@@ -144,7 +145,12 @@ fun RecyclerView.setUpRows(adapter: RowAdapter) {
     this.adapter = adapter
     itemAnimator = null
     addItemDecoration(RowDivider(adapter, this))
-    setUpScrolling()
+}
+
+/** Ends the list, and floats its back-to-top button, above whatever covers the bottom [space] pixels. */
+fun RecyclerView.keepAbove(space: Int) {
+    updatePadding(bottom = space)
+    seslSetGoToTopBottomPadding(space)
 }
 
 /** One UI scrolling: content fades out at the edges, and a button jumps back to the top. */
@@ -153,7 +159,6 @@ fun RecyclerView.setUpScrolling(underTabs: Boolean = false) {
     // Lists start below the header, where SESL skips the top fade unless told otherwise.
     seslSetAllowTopFadingEdgeWithoutEdgeToEdge(true)
     seslSetGoToTopEnabled(true)
-    if (underTabs) seslSetGoToTopBottomPadding(resources.getDimensionPixelSize(R.dimen.bottom_bar_space))
 }
 
 fun itemRow(view: View, item: Item, category: Category?, onClick: (Item) -> Unit): Row.Entry {

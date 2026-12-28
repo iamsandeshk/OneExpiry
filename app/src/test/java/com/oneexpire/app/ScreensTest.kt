@@ -10,9 +10,9 @@ import android.view.PixelCopy
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
-import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.oneexpire.app.data.AlertStyle
@@ -91,22 +91,44 @@ class ScreensTest : AppTestBase() {
         val page = main.getColor(R.color.window_bg)
         val edge = shot.getPixel(shot.width / 2, at[1] + 1)
         assertTrue("no fade at the top", abs(Color.blue(edge) - Color.blue(page)) <= 3)
+        swipe(main, -700f, 12, 900)
+        shoot(main, "home-floating")
+        val tools = main.findViewById<FloatingToolbarLayout>(R.id.tools)
+        assertEquals("pills show once the header is gone", 1f, tools.projectionView.alpha)
+        repeat(6) { swipe(main, -700f, 8, 900) }
+        shoot(main, "home-end")
+        assertEquals(app.resources.getDimensionPixelSize(R.dimen.bottom_bar_space), list.seslGetGoToTopBottomPadding())
+        assertEndIsReachable(main, list)
+        repeat(8) { swipe(main, 350f, 8, 900) }
+        assertEquals("no pills at the top", 0f, tools.projectionView.alpha)
+        val search = tools.toolbar!!.menu.findItem(R.id.action_search)
+        swipe(main, -700f, 12, 900)
+        search.expandActionView()
+        frame(900)
+        shoot(main, "home-search")
+        search.collapseActionView()
+        frame(900)
         runBlocking { repository.items.all().filter { it.name.startsWith("Item ") }.forEach { repository.delete(it) } }
         nav.selectedItemId = R.id.tab_categories
         shoot(main, "categories")
         nav.selectedItemId = R.id.tab_settings
         shoot(main, "settings")
+        swipe(main, -700f, 12, 900)
+        shoot(main, "settings-floating")
         val bold = listOf(R.id.tab_home, R.id.tab_categories, R.id.tab_settings).filter {
             nav.findViewById<View>(it).findViewById<TextView>(MaterialR.id.navigation_bar_item_small_label_view).typeface.isBold
         }
         assertEquals(listOf(R.id.tab_settings), bold)
         val bike = runBlocking { repository.items.all().first { it.name.startsWith("Bike") } }
-        shoot(open<DetailActivity>(DetailActivity.intent(app, bike.id)), "detail")
+        val detail = open<DetailActivity>(DetailActivity.intent(app, bike.id))
+        shoot(detail, "detail")
+        swipe(detail, -300f, 12, 900)
+        shoot(detail, "detail-floating")
         shoot(open<EditItemActivity>(EditItemActivity.intent(app)), "add")
         val edit = open<EditItemActivity>(EditItemActivity.intent(app, bike.id))
         shoot(edit, "edit")
-        edit.findViewById<NestedScrollView>(R.id.scroll).scrollTo(0, 500)
-        shoot(edit, "edit-scrolled")
+        swipe(edit, -500f, 12, 900)
+        shoot(edit, "edit-floating")
         shoot(open<ItemListActivity>(ItemListActivity.category(app, AppDatabase.CAT_GROCERIES)), "category")
         shoot(open<ItemListActivity>(ItemListActivity.finished(app)), "finished")
         shoot(open<ScanActivity>(), "scan")
@@ -116,6 +138,15 @@ class ScreensTest : AppTestBase() {
             onboarding.findViewById<ViewPager2>(R.id.pager).setCurrentItem(page, false)
             shoot(onboarding, "onboarding-${page + 1}")
         }
+    }
+
+    /** The last row must come to rest above the floating tabs. */
+    private fun assertEndIsReachable(main: Activity, list: RecyclerView) {
+        val row = IntArray(2).also(list.getChildAt(list.childCount - 1)::getLocationInWindow)
+        val tabs = IntArray(2).also(main.findViewById<View>(R.id.nav)::getLocationInWindow)
+        assertEquals(list.adapter!!.itemCount - 1, list.getChildAdapterPosition(list.getChildAt(list.childCount - 1)))
+        assertTrue("last row ends at ${row[1]}+${list.getChildAt(list.childCount - 1).height}, tabs at ${tabs[1]}",
+            row[1] + list.getChildAt(list.childCount - 1).height <= tabs[1])
     }
 
     @Test fun everyScreenLight() = tour()

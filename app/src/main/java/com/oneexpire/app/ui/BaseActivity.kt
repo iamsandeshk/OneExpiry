@@ -13,6 +13,7 @@ import androidx.core.widget.NestedScrollView
 import com.oneexpire.app.data.Prefs
 import com.oneexpire.app.data.Repository
 import com.oneexpire.app.databinding.ViewAppBarBinding
+import com.oneexpire.app.databinding.ViewToolbarBinding
 
 abstract class BaseActivity : AppCompatActivity() {
     val repository by lazy { Repository(this) }
@@ -24,17 +25,17 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     /** One UI header with a back button. Sub-screens start collapsed. */
-    protected fun setUpBar(bar: ViewAppBarBinding, title: CharSequence) {
-        setSupportActionBar(bar.toolbar)
+    protected fun setUpBar(bar: ViewAppBarBinding, tools: ViewToolbarBinding, title: CharSequence) {
+        setSupportActionBar(tools.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        setBarTitle(bar, title)
+        setBarTitle(bar, tools, title)
         bar.appBar.setExpanded(false, false)
-        bar.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        tools.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
     }
 
-    protected fun setBarTitle(bar: ViewAppBarBinding, title: CharSequence) {
+    protected fun setBarTitle(bar: ViewAppBarBinding, tools: ViewToolbarBinding, title: CharSequence) {
         bar.collapsing.title = title
-        bar.toolbar.title = title
+        tools.toolbar.title = title
         supportActionBar?.title = title
     }
 }
